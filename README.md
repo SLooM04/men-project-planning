@@ -1,53 +1,10 @@
 # MEN Project Kickoff: Idea & Data Brainstorming
 
-## Introduction
-
-It's almost time to build your own full-stack application!
-
-Before we start coding, let's spend some time thinking about what we want to build, who will use it, and what information our application needs to store.
-
-This is a brainstorming exercise. Your answers do not need to be perfect, and you can change your mind during our project planning session.
-
-## Project Requirements
-
-Your application must:
-
-- Use the MEN stack (MongoDB, Express and Node.js) with EJS.
-- Start with our `men-auth-template`.
-- Include a total of three schemas, including the existing User schema. One of your additional schemas may be embedded.
-- Have a relationship between at least one of your additional schemas and the User schema.
-- Include full CRUD functionality for at least one of your additional models.
-- Perform at least one meaningful database operation involving your other schema. If it is embedded, you can save or read it through its parent model.
-- Use the `isSignedIn` middleware to protect routes that require authentication.
-- Have a styled, consistent visual theme.
-
-You do not need to write any application code for this exercise.
-
 ## 1. Brainstorm Project Ideas
 
-Think about your interests, hobbies, everyday problems, or applications that could be useful to a business or community.
-
-Here are some ideas to get you started, along with examples of information you might store:
-
-- **Job Application Tracker:** Applications and interviews
-- **Study Planner:** Courses and study sessions
-- **Restaurant Discovery:** Restaurants and reviews
-- **Community Events Platform:** Events and registrations
-- **Recipe Sharing Platform:** Recipes and ingredients
-- **Book Club Platform:** Books and discussions
-- **Maintenance Request Portal:** Maintenance requests and comments
-- **Travel Planner:** Trips and destinations
-- **Freelance Project Manager:** Projects and tasks
-- **Fitness Tracker:** Workouts and exercises
-- **Small Business Inventory System:** Products and stock movements
-
-Remember that every idea will also include the existing User schema.
-
-Come up with three potential project ideas:
-
-- Idea 1:
-- Idea 2:
-- Idea 3:
+- Idea 1- Game Library: A platform to track and review video games.
+- Idea 2- Book platform: A platform to organize and review books.
+- Idea 3- Movies platform: A platform to track and review movies and TV series.
 
 ## 2. Choose a Project
 
