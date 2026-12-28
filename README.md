@@ -10,245 +10,118 @@
 
 **What is your application about?**
 
+My application is a personal game library where gamers can keep track of
+all the games they have played, whether they have completed them or not.
+It allows users to look back at their gaming history, see which games
+they enjoyed the most, check game ratings, and share their game lists
+with others.
 
 **Who would use your application?**
 
+Anyone who plays video games.
 
 **What problem does your application solve, or what does it help users accomplish?**
 
+It brings gamers opinions together in one place, allowing anyone to
+search for a specific game, check its ratings, and read about other
+players experiences. It also serves as a personal reference where users
+can rate games and record their own feedback after playing or trying
+them.
 
 **What are three things users should be able to do in your application?**
 
--
--
--
+-   Browse games by category.
+-   Add games to their personal libraries and manage their gaming status.
+-   View other users' ratings and feedback.
 
 ## 3. Brainstorm Your Data
 
-Think about what your application needs to remember, even after a user closes their browser or signs out.
-
-For example, a maintenance request application might need to remember:
-
-- The title of the request
-- A description of the problem
-- The location
-- When the request was submitted
-- Whether the problem has been resolved
-- The user who submitted the request
-
-Eventually, these pieces of information will become fields in our database schemas.
-
-### Choosing Data Types
-
-As you brainstorm, consider what type of information each field will store.
-
-- **String:** Text, such as a title, description, address or image URL.
-- **Number:** A price, quantity, rating or stock count.
-- **Boolean:** Information that has two possible states, such as whether a task is completed (true or false).
-- **Date:** An appointment date, deadline or submission date.
-- **Array:** A list of information, such as tags, ingredients or favorite items.
-- **ObjectId:** An ID that can reference another document, such as the user who created a post.
-- **Embedded schema:** Information stored inside another document, such as comments inside a maintenance request.
-
-### What about information with limited choices?
-
-Sometimes we want a field to accept only certain values.
-
-For example, a maintenance request might have a status of:
-
-- Pending
-- In Progress
-- Resolved
-
-Mongoose allows us to limit the accepted values of a String or Number field using something called `enum`.
-
-You don't need to know how to write an `enum` yet. Just consider whether any of your fields should have a limited set of possible values.
-
-### Your First Additional Schema
-
-**What details do you need to store?**
-
-Write each detail alongside its expected data type.
-
-For example:
+### Your First Additional Schema: Game
 
 - title — String
-- price — Number
-- isAvailable — Boolean
+- image — String
+- category — String
+- platform — String
+- releaseYear — Number
+- owner — ObjectId 
 
-Your fields:
+### Your Second Additional Schema: GameEntry
 
--
--
--
--
--
-
-### Your Second Additional Schema
-
-**What details do you need to store?**
-
--
--
--
--
--
+- user — ObjectId 
+- game — ObjectId 
+- rating — Number
+- status — String (Playing, Completed, Dropped, Wishlist)
+- liked — Boolean
+- feedback — String
 
 ## 4. Think About Your User Schema 
 
-Our MEN Auth Template already provides a User schema that allows users to create accounts and sign in.
-
-However, you are allowed to add additional fields to this schema to meet the needs of your application!
-
-For example:
-
-- A profile picture
-- A display name
-- A short biography
-- A city
-- A favorite category
-- A list of saved items
-- A company name
-
-Keep the existing username and password fields, but feel free to add more!
-
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
--
+ - bio — String 
 
-### User Roles (Optional)
-
-Not every user necessarily needs to have the same permissions.
-
-For example:
-
-- **Customer:** Can browse products and submit orders.
-- **Employee:** Can update the status of orders.
-- **Admin:** Can manage products and users.
-
-Other applications might have roles such as:
-
-- Student and instructor
-- Organizer and attendee
-- Client and freelancer
-- Resident and maintenance staff
-
-You are not required to implement multiple roles. Many applications work perfectly well with just one type of user.
-
-**Would your application benefit from different user roles?**
-
-
-**If yes, what would those roles be, and what could each role do?**
 
 
 ## 5. Think About Relationships
 
-Think back to our Open House application.
-
-Each listing had an `owner`, and each question had an `author`.
-
-These relationships allowed us to identify which user a particular piece of data belonged to.
-
-Your application must also have at least one relationship between an additional schema and the User schema.
-
 **Which of your schemas will be related to the User schema?**
+-   Game and GameEntry
 
 
 **Describe the relationship in a sentence.**
 
-For example: Each maintenance request belongs to the user who submitted it.
-
+Each game belongs to the user who created it, and each game entry
+belongs to the user who added the game to their personal library.
 
 ## 6. Think About Functionality and Permissions
 
-Your application must have full CRUD functionality for at least one of your additional models:
-
-- **Create:** Add new data.
-- **Read:** View existing data.
-- **Update:** Change existing data.
-- **Delete:** Remove existing data.
 
 **Which model will have full CRUD functionality?**
 
+GameEntry
 
 **What actions should require a user to be signed in?**
 
-
+-   Adding games to personal libraries.
+-   Adding new games.
+-   Editing games.
+-   Deleting games.
+-   Writing game reviews and ratings.
 
 ## 7. Choose a Visual Theme
 
-Your application should have a consistent appearance.
-
-Start thinking about how you would like your application to look and feel.
-
-For example:
-
-- Minimal and modern
-- Elegant and sophisticated
-- Bright and playful
-- Warm and welcoming
-- Professional and corporate
-- Dark and futuristic
-
 **Which style would suit your application?**
-
+Modern, clean and gaming design
 
 **What colors would you like to use?**
 
+-   Charcoal Gray
+-   Slate Gray
+-   Soft Purple
+-   Off-White
 
 **Are there any websites or applications that inspire you?**
 
 
-You do not need to create a wireframe or choose exact colors yet.
+  Steam 
+  Metacritic 
 
 ## 8. Explore Stretch Goals
 
-A stretch goal is an optional feature that you can work on after your application's essential features are complete.
 
-One way to add interesting functionality to your application is by using an external API.
-
-An external API allows your application to request information or functionality from another service.
-
-For example, instead of building your own mapping software, your application could use a maps API to display locations.
-
-Some ideas include:
-
-- **Maps:** Display locations or nearby places.
-- **Artificial Intelligence:** Add an AI assistant or recommendation feature.
-- **Recipes and Nutrition:** Search recipes or retrieve food information.
-- **Weather:** Display weather forecasts.
-- **Books:** Retrieve book information and covers.
-- **Currency Conversion:** Convert prices between currencies.
-- **Image Upload:** Use a file upload or image hosting service to allow users to upload their own images.
-
-You don't need to know how these services work yet. Keep in mind that some public APIs require an account, an API key or payment.
 
 **Are there any additional features or APIs you would be interested in exploring?**
 
--
--
+- Game Recommendations
 
 **How would these features benefit your application's users?**
-
+Helps users discover new games that match their interests and preferences.
 
 ## 9. Start Thinking About User Stories
-
-A user story describes something a user wants to accomplish.
-
-We normally write user stories using this format:
-
-As a [type of user], I want to [perform an action], so that [reason].
-
-For example:
-
-- As a resident, I want to submit a maintenance request so that I can report a problem in my apartment.
-- As a resident, I want to view my previous requests so that I can check their status.
-- As a maintenance employee, I want to update the status of a request so that the resident knows when the problem has been resolved.
-
-Write three possible user stories for your application.
-
-If you are considering multiple user roles, remember to think about each type of user.
-
-1.
-2.
-3.
+1.  As a new user, I want to create an account and browse available
+    games so that I can explore the gaming community.
+2.  As a gamer, I want to add games to my personal library, rate them,
+    and record my completion status so that I can track my gaming
+    experience.
+3.  As a registered user, I want to access, edit, and delete entries in
+    my personal library so that I can keep my game collection organized.
